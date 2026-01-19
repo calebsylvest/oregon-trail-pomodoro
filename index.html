@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oregon Trail Pomodoro - Focus Your Journey West</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🐴 OREGON TRAIL POMODORO 🐴</h1>
+            <p class="subtitle">Focus your way from Independence, Missouri to Oregon City</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Timer Section -->
+            <section class="timer-section">
+                <div class="session-type">
+                    <span id="sessionType">FOCUS TIME</span>
+                </div>
+
+                <div class="timer-display">
+                    <span id="timerDisplay">25:00</span>
+                </div>
+
+                <div class="timer-controls">
+                    <button id="startBtn" class="btn btn-primary">Start Journey</button>
+                    <button id="pauseBtn" class="btn btn-secondary" disabled>Pause</button>
+                    <button id="resetBtn" class="btn btn-secondary">Reset</button>
+                    <button id="skipBtn" class="btn btn-tertiary">Skip Phase</button>
+                </div>
+
+                <div class="progress-indicator">
+                    <div class="pomodoro-counter">
+                        <span>🍅 Today: <strong id="todayCount">0</strong></span>
+                        <span>Session: <strong id="sessionCount">0</strong></span>
+                        <span>Cycle: <strong id="cycleProgress">1/4</strong></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Trail Progress -->
+            <section class="trail-section">
+                <div class="trail-header">
+                    <h2>🗺️ Journey Progress</h2>
+                    <button id="toggleStats" class="btn-icon" title="Toggle Statistics">📊</button>
+                </div>
+
+                <div class="trail-progress">
+                    <div class="trail-bar">
+                        <div id="trailProgress" class="trail-fill"></div>
+                        <div class="trail-wagon">🚐</div>
+                    </div>
+                    <div class="trail-info">
+                        <span><strong id="currentMiles">0</strong> miles</span>
+                        <span class="separator">→</span>
+                        <span id="currentLocation">Independence, MO</span>
+                        <span class="separator">→</span>
+                        <span>2000 miles to Oregon City</span>
+                    </div>
+                </div>
+
+                <!-- ASCII Art Landscape -->
+                <div class="landscape" id="landscape">
+                    <pre class="ascii-art">
+    *  .  *       *    .   *     .  *
+  .    *    🌙  .    *   .    *    .   *
+═══════════════════════════════════════
+                    </pre>
+                </div>
+
+                <!-- Statistics Panel (Hidden by default) -->
+                <div id="statsPanel" class="stats-panel hidden">
+                    <h3>Journey Statistics</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-label">Total Focus Time</span>
+                            <span class="stat-value" id="totalFocusTime">0h 0m</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">All-Time Pomodoros</span>
+                            <span class="stat-value" id="totalPomodoros">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Journey Started</span>
+                            <span class="stat-value" id="journeyStart">Today</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Days Traveled</span>
+                            <span class="stat-value" id="daysTraveled">0</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Game Status -->
+            <section class="game-status">
+                <h2>Party Status</h2>
+                <div class="resources">
+                    <div class="resource">
+                        <span class="resource-icon">❤️</span>
+                        <div class="resource-bar">
+                            <div id="healthBar" class="resource-fill health" style="width: 100%"></div>
+                        </div>
+                        <span class="resource-value" id="healthValue">100</span>
+                    </div>
+                    <div class="resource">
+                        <span class="resource-icon">🍖</span>
+                        <div class="resource-bar">
+                            <div id="suppliesBar" class="resource-fill supplies" style="width: 100%"></div>
+                        </div>
+                        <span class="resource-value" id="suppliesValue">100</span>
+                    </div>
+                    <div class="resource">
+                        <span class="resource-icon">😊</span>
+                        <div class="resource-bar">
+                            <div id="moraleBar" class="resource-fill morale" style="width: 100%"></div>
+                        </div>
+                        <span class="resource-value" id="moraleValue">100</span>
+                    </div>
+                    <div class="resource">
+                        <span class="resource-icon">🛞</span>
+                        <div class="resource-bar">
+                            <div id="wagonBar" class="resource-fill wagon" style="width: 100%"></div>
+                        </div>
+                        <span class="resource-value" id="wagonValue">100</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Event/Game Interaction Area -->
+            <section class="event-section" id="eventSection">
+                <div id="focusMessage" class="focus-message">
+                    <h3>🚐 Your party is traveling westward...</h3>
+                    <p>Focus on your work. Events and decisions await during your break.</p>
+                </div>
+
+                <div id="eventCard" class="event-card hidden">
+                    <div class="event-header">
+                        <h3 id="eventTitle"></h3>
+                        <span class="event-type" id="eventType"></span>
+                    </div>
+                    <div class="event-content">
+                        <p id="eventDescription"></p>
+                        <div id="eventChoices" class="event-choices"></div>
+                    </div>
+                </div>
+
+                <div id="breakMessage" class="break-message hidden">
+                    <h3>⛺ Rest Stop</h3>
+                    <p>Take a break! Your next event will appear soon.</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>Built with focus and nostalgia | <button id="resetJourney" class="btn-link">Start New Journey</button> | <button id="notificationToggle" class="btn-link">🔔 Enable Notifications</button></p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Sound effects (using Web Audio API) -->
+    <audio id="completeSound" preload="auto">
+        <!-- Sound will be generated programmatically -->
+    </audio>
+
+    <!-- Scripts -->
+    <script src="storage.js"></script>
+    <script src="events.js"></script>
+    <script src="game-logic.js"></script>
+    <script src="timer-logic.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
